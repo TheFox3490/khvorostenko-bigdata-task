@@ -4,9 +4,26 @@
 
 **В репозитории используются тестовые, а не реальные данные.** При первом запуске приложение создаёт демонстрационную базу с вымышленными преподавателями, учебной нагрузкой и аудиториями. Исходные материалы и рабочая SQLite-база с реальными данными в репозиторий не входят.
 
-## Запуск
+## Запуск на Windows
 
-Из папки проекта выполните:
+1. Установите [Python 3.10 или новее для Windows](https://www.python.org/downloads/windows/).
+2. На GitHub нажмите **Code → Download ZIP** и распакуйте архив. В Проводнике откройте распакованную папку, где лежат `README.md` и папка `schedule`. Введите `powershell` в адресную строку Проводника и нажмите **Enter**.
+3. В открывшемся PowerShell выполните:
+
+   ```powershell
+   py --version
+   py -m schedule
+   ```
+
+   Если команда `py` недоступна, попробуйте `python --version` и `python -m schedule`.
+
+4. Откройте [http://127.0.0.1:8765](http://127.0.0.1:8765) в браузере. Оставьте PowerShell открытым, пока работаете с расписанием. Чтобы остановить сервер, нажмите **Ctrl+C** в PowerShell.
+
+Для запуска не нужны Microsoft Access, отдельная установка SQLite или пакеты из `pip`. Данные сохраняются в файле `raspisanie.sqlite3` рядом с README.
+
+## Запуск на macOS и Linux
+
+Откройте терминал в папке проекта и выполните:
 
 ```bash
 python3 -m schedule
@@ -31,13 +48,19 @@ python3 -m schedule
 
 ## Как подключить реальные данные
 
-Если у вас есть перенесённый файл SQLite, запустите приложение с ним:
+Если вам передали готовую базу SQLite, положите её рядом с README под именем `raspisanie-real.sqlite3`. На Windows запустите приложение с ней из PowerShell:
 
-```bash
-python3 -m schedule --db /путь/к/raspisanie.sqlite3
+```powershell
+py -m schedule --db ".\raspisanie-real.sqlite3"
 ```
 
-Если у вас есть только исходные файлы задания, положите их в корень проекта: `Расписание_3.zip`, `здание.accdb` и `Книга_Раписание.xlsx`. Для разового переноса установите [MDB Tools](https://github.com/mdbtools/mdbtools), например `brew install mdbtools` на macOS, и выполните:
+На macOS и Linux:
+
+```bash
+python3 -m schedule --db "./raspisanie-real.sqlite3"
+```
+
+Если у вас есть только исходные файлы задания, положите их в корень проекта: `Расписание_3.zip`, `здание.accdb` и `Книга_Раписание.xlsx`. Для разового переноса установите [MDB Tools](https://github.com/mdbtools/mdbtools), например `brew install mdbtools` на macOS или `sudo apt install mdbtools` в Ubuntu. На Windows с Ubuntu в WSL перенос можно выполнить в терминале Ubuntu. В папке проекта выполните:
 
 ```bash
 python3 -m schedule.migrate --db raspisanie-real.sqlite3
