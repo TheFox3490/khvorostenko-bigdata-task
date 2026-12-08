@@ -132,8 +132,11 @@ khvorostenko-bigdata-task/
 Откройте терминал в папке проекта. Установите MDB Tools через `brew install mdbtools` на macOS или `sudo apt install python3 mdbtools` в Ubuntu. Затем выполните:
 
 ```bash
+command -v mdb-export
 python3 -m schedule.migrate --db raspisanie-real.sqlite3
 ```
+
+Первая команда должна показать путь к `mdb-export`. Если путь не появился, терминал не видит утилиту. Проверьте установку MDB Tools и откройте новое окно терминала. Если утилита уже есть по известному пути, добавьте к команде переноса `--mdb-export "/путь/к/mdb-export"`. Готовую SQLite-базу открывайте по [варианту 1](#1-подключить-готовую-базу-sqlite), без запуска переноса.
 
 #### Как проверить результат переноса
 

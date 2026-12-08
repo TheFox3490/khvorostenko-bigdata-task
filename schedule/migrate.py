@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -96,6 +97,14 @@ def main():
     parser.add_argument("--book", type=Path, default=ROOT / "Книга_Раписание.xlsx")
     parser.add_argument("--mdb-export", default="mdb-export")
     args = parser.parse_args()
+    exporter = shutil.which(args.mdb_export)
+    if exporter is None:
+        parser.error(
+            f"Утилита {args.mdb_export!r} не найдена. Для переноса из Access установите MDB Tools "
+            "(macOS: brew install mdbtools, Ubuntu: sudo apt install mdbtools) "
+            "или укажите путь к mdb-export через --mdb-export. "
+            "Готовую SQLite-базу можно открыть командой python3 -m schedule --db ПУТЬ_К_БАЗЕ."
+        )
     tables = ("Группы", "ВремяЗанятий", "ДнмНедели", "Помещения", "Расписание",
               "Дисциплины", "Сотрудники")
     with TemporaryDirectory() as temp, ZipFile(args.archive) as archive:
@@ -104,8 +113,8 @@ def main():
             parser.error("В архиве должен быть один файл MDB.")
         database = Path(temp, "schedule.mdb")
         database.write_bytes(archive.read(entries[0]))
-        data = {table: export_rows(args.mdb_export, database, table) for table in tables}
-    building_rooms = export_rows(args.mdb_export, args.rooms, "uk1_liter_a1a2")
+        data = {table: export_rows(exporter, database, table) for table in tables}
+    building_rooms = export_rows(exporter, args.rooms, "uk1_liter_a1a2")
 
     initialize(args.db)
     with connect(args.db) as db:
